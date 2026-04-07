@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Insurance Severity Prediction App
 
 A modern web application for predicting insurance claim severity using **Random Forest Classifier** machine learning model.
@@ -172,3 +173,6 @@ python test_model.py
 ## License
 
 This project is licensed under the MIT License.
+=======
+# Insurance-Severity-Prediction
+>>>>>>> 988ff9e02ee374dfe244a196868de1766218a4f6
