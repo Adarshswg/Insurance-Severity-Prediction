@@ -1,0 +1,36 @@
+{% extends "modern_base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <h2><i class="fas fa-user-plus"></i> Sign Up</h2>
+    <form id="signupForm">
+        <div class="input-group">
+            <input type="text" name="fullName" id="fullName" placeholder=" " required>
+            <label for="fullName">Full Name</label>
+        </div>
+        
+        <div class="input-group">
+            <input type="email" name="email" id="email" placeholder=" " required>
+            <label for="email">Email</label>
+        </div>
+        
+        <div class="input-group">
+            <input type="text" name="username" id="username" placeholder=" " required>
+            <label for="username">Username</label>
+        </div>
+        
+        <div class="input-group">
+            <input type="password" name="password" id="password" placeholder=" " required minlength="6">
+            <label for="password">Password</label>
+        </div>
+        
+        <button type="submit" class="register-btn">
+            <i class="fas fa-user-plus"></i> Create Account
+        </button>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <p>Already have an account? <a href="/modern/login" style="color: #667eea;">Login</a></p>
+        </div>
+    </form>
+</div>
+{% endblock %}

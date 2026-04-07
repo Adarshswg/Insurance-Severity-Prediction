@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" action="/predict">
+
+  <div class="input-group">
+    <input type="number" name="policy_tenure" id="policy_tenure" step="0.1" required>
+    <label for="policy_tenure">Policy Tenure</label>
+  </div>
+
+  <div class="input-group">
+    <input type="number" name="age_of_car" id="age_of_car" step="0.1" required>
+    <label for="age_of_car">Age of Car</label>
+  </div>
+
+  <div class="input-group">
+    <input type="number" name="age_of_policyholder" id="age_of_policyholder" step="1" required>
+    <label for="age_of_policyholder">Age of Policyholder</label>
+  </div>
+
+  <div class="input-group">
+    <input type="number" name="population_density" id="population_density" step="1" required>
+    <label for="population_density">Population Density</label>
+  </div>
+
+  <div class="input-group">
+    <input type="number" name="airbags" id="airbags" step="1" required>
+    <label for="airbags">Airbags</label>
+  </div>
+
+  <div class="input-group">
+    <input type="number" name="displacement" id="displacement" step="1" required>
+    <label for="displacement">Displacement</label>
+  </div>
+
+  <div class="input-group">
+    <input type="number" name="cylinder" id="cylinder" step="1" required>
+    <label for="cylinder">Cylinder</label>
+  </div>
+
+  <div class="input-group">
+    <input type="number" name="ncap_rating" id="ncap_rating" step="1" required>
+    <label for="ncap_rating">NCAP Rating</label>
+  </div>
+
+  <button type="submit" class="register-btn">Predict Severity</button>
+</form>
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends "modern_base.html" %}
+
+{% set show_nav = true %}
+
+{% block content %}
+<div class="form-container">
+    <h2><i class="fas fa-calculator"></i> Predict Insurance Severity</h2>
+    <form id="predictForm">
+        <div class="input-group">
+            <input type="number" name="policy_tenure" id="policy_tenure" step="0.1" placeholder=" " required>
+            <label for="policy_tenure">Policy Tenure (years)</label>
+        </div>
+
+        <div class="input-group">
+            <input type="number" name="age_of_car" id="age_of_car" step="0.1" placeholder=" " required>
+            <label for="age_of_car">Age of Car (years)</label>
+        </div>
+
+        <div class="input-group">
+            <input type="number" name="age_of_policyholder" id="age_of_policyholder" step="1" placeholder=" " required>
+            <label for="age_of_policyholder">Age of Policyholder</label>
+        </div>
+
+        <div class="input-group">
+            <input type="number" name="population_density" id="population_density" step="1" placeholder=" " required>
+            <label for="population_density">Population Density</label>
+        </div>
+
+        <div class="input-group">
+            <input type="number" name="airbags" id="airbags" step="1" min="0" placeholder=" " required>
+            <label for="airbags">Number of Airbags</label>
+        </div>
+
+        <div class="input-group">
+            <input type="number" name="displacement" id="displacement" step="1" placeholder=" " required>
+            <label for="displacement">Engine Displacement (cc)</label>
+        </div>
+
+        <div class="input-group">
+            <input type="number" name="cylinder" id="cylinder" step="1" min="1" placeholder=" " required>
+            <label for="cylinder">Number of Cylinders</label>
+        </div>
+
+        <div class="input-group">
+            <input type="number" name="ncap_rating" id="ncap_rating" step="1" min="1" max="5" placeholder=" " required>
+            <label for="ncap_rating">NCAP Safety Rating (1-5)</label>
+        </div>
+
+        <button type="submit" class="register-btn">
+            <i class="fas fa-chart-line"></i> Predict Severity
+        </button>
+    </form>
+    
+    <div id="predictionResult" style="display: none;"></div>
+</div>
+
+<div class="history-container">
+    <h3><i class="fas fa-history"></i> Recent Predictions</h3>
+    <button class="btn btn-primary" onclick="loadPredictions()">
+        <i class="fas fa-refresh"></i> Load History
+    </button>
+    <div id="predictionsList"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadPredictions() {
+    try {
+        const response = await fetch('/api/predictions');
+        const result = await response.json();
+        
+        if (result.success) {
+            const listDiv = document.getElementById('predictionsList');
+            if (result.data.length === 0) {
+                listDiv.innerHTML = '<p style="text-align: center; margin-top: 20px;">No predictions yet.</p>';
+            } else {
+                let tableHTML = `
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Policy Tenure</th>
+                                <th>Car Age</th>
+                                <th>Policyholder Age</th>
+                                <th>Airbags</th>
+                                <th>Prediction</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                result.data.slice(-10).reverse().forEach(record => {
+                    tableHTML += `
+                        <tr>
+                            <td>${record.policy_tenure}</td>
+                            <td>${record.age_of_car}</td>
+                            <td>${record.age_of_policyholder}</td>
+                            <td>${record.airbags}</td>
+                            <td><strong>${record.prediction}</strong></td>
+                        </tr>
+                    `;
+                });
+                
+                tableHTML += '</tbody></table>';
+                listDiv.innerHTML = tableHTML;
+            }
+        }
+    } catch (error) {
+        console.error('Error loading predictions:', error);
+    }
+}
+
+// Load predictions when page loads
+document.addEventListener('DOMContentLoaded', loadPredictions);
+</script>
+{% endblock %}

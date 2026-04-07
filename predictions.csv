@@ -1,0 +1,3 @@
+policy_tenure,age_of_car,age_of_policyholder,population_density,airbags,displacement,cylinder,ncap_rating,prediction
+9.0,8.0,9.0,9000.0,2.0,2900.0,6.0,5.0,1.0
+9.0,8.0,9.0,9000.0,2.0,2900.0,6.0,5.0,1.0
