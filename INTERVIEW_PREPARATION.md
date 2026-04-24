@@ -1,4 +1,4 @@
-# Interview Preparation - Insurance Severity Prediction Project
+# Interview Preparation - g Project
 
 ## 🎯 Project Summary (Matches Your Resume)
 
